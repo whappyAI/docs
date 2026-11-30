@@ -1,14 +1,46 @@
 ---
 title: "Codex"
-description: "Aggiungi Whappy alla CLI di Codex"
+description: "Aggiungi Whappy a Codex nell'app desktop di ChatGPT, nell'estensione per l'IDE o nella CLI"
 icon: "code"
 ---
 
-La CLI di Codex si collega a Whappy come server MCP remoto via HTTP e accede con OAuth nel browser.
+Codex si collega a Whappy come server MCP remoto via HTTP e accede con OAuth nel browser. L'app desktop di ChatGPT (dove gira Codex), la CLI di Codex e l'estensione per l'IDE condividono la stessa configurazione (`~/.codex/config.toml`), quindi aggiungere Whappy in una lo aggiunge a tutte e tre.
 
 Per cosa può fare un collegamento, i limiti e i dati che vede, leggi [Connettori MCP](/it/integrations/mcp).
 
+I nomi dei menu sono quelli della versione inglese di Codex.
+
 ## Aggiungi Whappy
+
+<Steps>
+  <Step title="Apri MCP servers">
+    Nell'app desktop di ChatGPT, dove gira Codex, apri **Settings**, poi **MCP servers**. Nell'estensione per l'IDE, apri il menu con l'ingranaggio, poi **MCP servers**.
+  </Step>
+  <Step title="Aggiungi il server">
+    Seleziona **Add server** e scegli **Streamable HTTP**. Chiamalo `whappy` e inserisci questo indirizzo:
+
+    ```
+    https://mcp.whappy.ai/mcp
+    ```
+
+    Salvalo, poi seleziona **Restart** (nell'estensione per l'IDE, **Restart extension**).
+  </Step>
+  <Step title="Accedi">
+    Seleziona **Authenticate** accanto a **whappy**. Il browser si apre su Whappy: accedi e clicca **Consenti**.
+  </Step>
+</Steps>
+
+Poi chiedi a Codex, per esempio: "Leggi la mia campagna Whappy per lo studio dentistico e suggerisci tre domande di qualifica migliori." Altre idee in [Esempi di richieste](/it/integrations/ai-prompts).
+
+<Warning>
+  Non abbiamo ancora provato questo flusso fino in fondo in Codex. Se un passaggio fallisce, [dicci](/it/support/contact-support) cosa ha mostrato Codex.
+</Warning>
+
+<Note>
+  Prossimamente: un plugin Whappy per Codex nella directory dei plugin di OpenAI.
+</Note>
+
+## Usare il terminale
 
 <Steps>
   <Step title="Aggiungi il server">
@@ -29,16 +61,6 @@ Per cosa può fare un collegamento, i limiti e i dati che vede, leggi [Connettor
     `codex mcp list` mostra Whappy tra i tuoi server.
   </Step>
 </Steps>
-
-Poi chiedi a Codex, per esempio: "Leggi la mia campagna Whappy per lo studio dentistico e suggerisci tre domande di qualifica migliori." Altre idee in [Esempi di richieste](/it/integrations/ai-prompts).
-
-<Warning>
-  Non abbiamo ancora provato questo flusso fino in fondo in Codex. Se un passaggio fallisce, [dicci](/it/support/contact-support) cosa ha stampato Codex.
-</Warning>
-
-<Note>
-  Prossimamente: un plugin Whappy per Codex nella directory dei plugin di OpenAI.
-</Note>
 
 ## Disattivarlo o rimuoverlo
 

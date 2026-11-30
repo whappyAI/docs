@@ -1,14 +1,44 @@
 ---
 title: "Codex"
-description: "Add Whappy to the Codex CLI"
+description: "Add Whappy to Codex in the ChatGPT desktop app, the IDE extension or the CLI"
 icon: "code"
 ---
 
-The Codex CLI connects to Whappy as a remote MCP server over HTTP, and signs in with OAuth in your browser.
+Codex connects to Whappy as a remote MCP server over HTTP, and signs in with OAuth in your browser. The ChatGPT desktop app (where Codex runs), the Codex CLI and the IDE extension share the same configuration (`~/.codex/config.toml`), so adding Whappy in one adds it to all three.
 
 For what a connection can do, its limits and the data it sees, read [MCP connectors](/integrations/mcp).
 
 ## Add Whappy
+
+<Steps>
+  <Step title="Open MCP servers">
+    In the ChatGPT desktop app, where Codex runs, open **Settings**, then **MCP servers**. In the IDE extension, open the gear menu, then **MCP servers**.
+  </Step>
+  <Step title="Add the server">
+    Select **Add server** and choose **Streamable HTTP**. Name it `whappy` and enter this URL:
+
+    ```
+    https://mcp.whappy.ai/mcp
+    ```
+
+    Save it, then select **Restart** (in the IDE extension, **Restart extension**).
+  </Step>
+  <Step title="Sign in">
+    Select **Authenticate** next to **whappy**. Your browser opens on Whappy: sign in and click **Allow**.
+  </Step>
+</Steps>
+
+Then ask Codex, for example: "Read my Whappy campaign for the dental clinic and suggest three better qualifying questions." More ideas in [Example prompts](/integrations/ai-prompts).
+
+<Warning>
+  We have not yet tested this flow end to end in Codex. If a step fails, [tell us](/support/contact-support) what Codex showed.
+</Warning>
+
+<Note>
+  Coming soon: a Whappy plugin for Codex in the OpenAI plugin directory.
+</Note>
+
+## Using the terminal instead
 
 <Steps>
   <Step title="Add the server">
@@ -29,16 +59,6 @@ For what a connection can do, its limits and the data it sees, read [MCP connect
     `codex mcp list` shows Whappy among your servers.
   </Step>
 </Steps>
-
-Then ask Codex, for example: "Read my Whappy campaign for the dental clinic and suggest three better qualifying questions." More ideas in [Example prompts](/integrations/ai-prompts).
-
-<Warning>
-  We have not yet tested this flow end to end in Codex. If a step fails, [tell us](/support/contact-support) what Codex printed.
-</Warning>
-
-<Note>
-  Coming soon: a Whappy plugin for Codex in the OpenAI plugin directory.
-</Note>
 
 ## Turn it off or remove it
 

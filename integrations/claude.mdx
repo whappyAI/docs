@@ -4,7 +4,7 @@ description: "Connect Whappy to Claude on claude.ai, Claude Desktop and the mobi
 icon: "message"
 ---
 
-Whappy is added to Claude as a **custom connector**. Custom connectors work on Claude's Free, Pro, Max, Team and Enterprise plans; on Free you can add one custom connector.
+Whappy is added to Claude as a **custom connector**. Custom connectors work on Claude's Free, Pro, Max, Team and Enterprise plans; on Free you can add one custom connector. On Team, only Owners and Primary Owners add connectors; on Enterprise, also a custom role allowed to manage them.
 
 For what a connection can do, its limits and the data it sees, read [MCP connectors](/integrations/mcp).
 
@@ -18,7 +18,7 @@ For what a connection can do, its limits and the data it sees, read [MCP connect
   <Tab title="Free, Pro and Max">
     <Steps>
       <Step title="Open Connectors">
-        On claude.ai, go to **Customize → Connectors**.
+        Open [claude.ai/customize/connectors](https://claude.ai/customize/connectors) (**Customize → Connectors** in claude.ai and Claude Desktop). The **Claude** tab of the [MCP connectors](https://app.whappy.ai/integrations/ai-assistants) page in the dashboard has a button that opens it.
       </Step>
       <Step title="Add a custom connector">
         Click **+ Add**, then **Add custom connector**. Name it `Whappy` and enter this URL:
@@ -27,10 +27,10 @@ For what a connection can do, its limits and the data it sees, read [MCP connect
         https://mcp.whappy.ai/mcp
         ```
 
-        Leave the other fields empty and click **Add**.
+        Click **Continue** through the next screens with the default settings, then click **Add**.
       </Step>
       <Step title="Sign in and allow">
-        Claude opens a Whappy page in your browser. Sign in with the account you want Claude to work in, then click **Allow**.
+        Claude asks you to sign in to Whappy and opens a Whappy page in your browser. Sign in with the account you want Claude to work in, then click **Allow**.
       </Step>
     </Steps>
   </Tab>
@@ -70,7 +70,7 @@ Remote connectors are set up through your Claude account, not on one device, so 
 
 ## Claude Code
 
-If you use Claude Code, a connector added in your claude.ai account can show up there too. You can also add Whappy to Claude Code directly: see [Claude Code](/integrations/claude-code).
+If Claude Code is signed in with your Claude.ai subscription account, the Whappy connector you added here is available there automatically: type `/mcp` in Claude Code to see it. See [Claude Code](/integrations/claude-code).
 
 ## Disconnect
 

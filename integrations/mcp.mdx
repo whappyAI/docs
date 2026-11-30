@@ -8,7 +8,7 @@ icon: "sparkles"
 
 The connection is yours to grant and yours to withdraw. Nothing happens until you allow it, and everything it does happens inside your account under your name.
 
-In the dashboard, everything about your connections is on the [MCP connectors](https://app.whappy.ai/integrations/ai-assistants) page under **Integrations**: the connector URL with the steps for each assistant, your connected apps, personal access tokens, and what assistants see of your contacts.
+In the dashboard, everything about your connections is on the [MCP connectors](https://app.whappy.ai/integrations/ai-assistants) page under **Integrations**: the connector URL with a copy button, tabs for Claude, ChatGPT, Grok, Claude Code, Codex and Cursor with the steps (and, except for Codex, a button that opens the assistant's own page), a **Set it up by hand** section with the terminal commands, your connected apps, and what assistants see of your contacts.
 
 ## Connect your assistant
 
@@ -25,26 +25,28 @@ Pick yours for the exact steps:
     claude.ai, Claude Desktop and the mobile apps
   </Card>
   <Card title="ChatGPT" icon="comments" href="/integrations/chatgpt">
-    A custom MCP server in Business and Enterprise workspaces
+    A custom MCP server, added at chatgpt.com/plugins
   </Card>
   <Card title="Cursor" icon="arrow-pointer" href="/integrations/cursor">
-    One entry in your `mcp.json`
+    One click on **Add to Cursor**
   </Card>
   <Card title="Codex" icon="code" href="/integrations/codex">
-    The Codex CLI
+    The ChatGPT desktop app, IDE extension or CLI
   </Card>
   <Card title="Claude Code" icon="terminal" href="/integrations/claude-code">
-    One command in your terminal
+    Your claude.ai connectors, or one command in your terminal
   </Card>
   <Card title="Gemini CLI" icon="terminal" href="/integrations/gemini-cli">
     One command in your terminal
   </Card>
   <Card title="Grok" icon="bolt" href="/integrations/grok">
-    A custom connector on grok.com, or a token for the xAI API
+    A custom connector on grok.com
   </Card>
 </CardGroup>
 
-Any other client that supports remote MCP servers over HTTP with OAuth works the same way: give it the address above and sign in when it asks. A client that can only send a fixed token uses a [personal access token](#personal-access-tokens) instead.
+Any other client that supports remote MCP servers over HTTP with OAuth works the same way: give it the address above and sign in when it asks.
+
+In the dashboard, the terminal commands for Claude Code, Codex and Gemini CLI, and the Cursor `mcp.json` entry, are under **Set it up by hand** on the same page.
 
 Not sure what to ask once you are connected? See [Example prompts](/integrations/ai-prompts). Something not working? See [Troubleshooting](/integrations/ai-troubleshooting).
 
@@ -174,36 +176,13 @@ Your assistant is given access for one hour at a time and renews it quietly in t
 
 ## Connected apps and revoking
 
-**Connected apps** on the [MCP connectors](https://app.whappy.ai/integrations/ai-assistants) page lists every assistant and personal access token that can work in your account: its badge, whether it can message your contacts, when it was connected and last used, and its **Recent actions**.
+**Connected apps** on the [MCP connectors](https://app.whappy.ai/integrations/ai-assistants) page lists every assistant that can work in your account: its badge, whether it can message your contacts, when it was connected and last used, and its **Recent actions**.
 
 Click **Revoke** to cut one off. It stops working in your account at once; to use it again, connect it again.
 
 You can also remove Whappy in your assistant: each assistant's page says how. Some assistants tell Whappy to revoke the access when you do; to be sure, check **Connected apps**. If you believe a connection has been misused, revoke it and [contact support](/support/contact-support).
 
-## Personal access tokens
-
-Some apps cannot sign in to Whappy and only take a fixed token, such as the xAI API. For those, create a **personal access token** on the [MCP connectors](https://app.whappy.ai/integrations/ai-assistants) page:
-
-<Steps>
-  <Step title="Name it">
-    Under **Personal access tokens**, say what it is for, for example `Grok API`.
-  </Step>
-  <Step title="Choose when it expires">
-    30, 90 or 365 days. 90 is the default.
-  </Step>
-  <Step title="Decide about messaging">
-    Tick **Allow it to act in my chats** only if the app should be able to message your contacts, as described in [Acting in your chats](#acting-in-your-chats). It is unticked by default.
-  </Step>
-  <Step title="Create and copy it">
-    Click **Create token** and copy it straight away: it is shown only once. The app sends it as this header:
-
-    ```
-    Authorization: Bearer <your token>
-    ```
-  </Step>
-</Steps>
-
-A token works like a password: keep it private. It can do exactly what an OAuth connection can, appears in **Connected apps** with a **Personal token** badge, and is revoked there the same way. If you lose it, revoke it and create a new one.
+The dashboard no longer creates personal access tokens. A token you made before keeps working, is listed in **Connected apps**, and is revoked there the same way.
 
 ## If you are on an agency account
 

@@ -8,7 +8,7 @@ I **connettori MCP** collegano Whappy a un assistente AI che parla il Model Cont
 
 Il collegamento lo autorizzi tu e lo revochi tu. Non succede nulla finché non lo consenti, e tutto quello che fa avviene dentro il tuo account a tuo nome.
 
-Nella dashboard, tutto sui tuoi collegamenti è nella pagina [Connettori MCP](https://app.whappy.ai/it/integrations/ai-assistants) sotto **Integrazioni**: l'indirizzo del connettore con i passaggi per ogni assistente, le app collegate, i token di accesso personali e cosa vedono gli assistenti dei tuoi contatti.
+Nella dashboard, tutto sui tuoi collegamenti è nella pagina [Connettori MCP](https://app.whappy.ai/it/integrations/ai-assistants) sotto **Integrazioni**: l'indirizzo del connettore con un pulsante per copiarlo, le schede Claude, ChatGPT, Grok, Claude Code, Codex e Cursor con i passaggi (e, tranne per Codex, un pulsante che apre la pagina dell'assistente), una sezione **Configura a mano** con i comandi da terminale, le app collegate e cosa vedono gli assistenti dei tuoi contatti.
 
 ## Collega il tuo assistente
 
@@ -25,26 +25,28 @@ Scegli il tuo per i passaggi esatti:
     claude.ai, Claude Desktop e le app mobili
   </Card>
   <Card title="ChatGPT" icon="comments" href="/it/integrations/chatgpt">
-    Un server MCP personalizzato negli spazi di lavoro Business ed Enterprise
+    Un server MCP personalizzato, aggiunto su chatgpt.com/plugins
   </Card>
   <Card title="Cursor" icon="arrow-pointer" href="/it/integrations/cursor">
-    Una voce nel tuo `mcp.json`
+    Un clic su **Add to Cursor**
   </Card>
   <Card title="Codex" icon="code" href="/it/integrations/codex">
-    La CLI di Codex
+    L'app desktop di ChatGPT, l'estensione per l'IDE o la CLI
   </Card>
   <Card title="Claude Code" icon="terminal" href="/it/integrations/claude-code">
-    Un comando nel terminale
+    I tuoi connettori di claude.ai, o un comando nel terminale
   </Card>
   <Card title="Gemini CLI" icon="terminal" href="/it/integrations/gemini-cli">
     Un comando nel terminale
   </Card>
   <Card title="Grok" icon="bolt" href="/it/integrations/grok">
-    Un connettore personalizzato su grok.com, o un token per l'API di xAI
+    Un connettore personalizzato su grok.com
   </Card>
 </CardGroup>
 
-Qualsiasi altro client che supporta server MCP remoti via HTTP con OAuth funziona allo stesso modo: dagli l'indirizzo qui sopra e accedi quando te lo chiede. Un client che può solo inviare un token fisso usa invece un [token di accesso personale](#token-di-accesso-personali).
+Qualsiasi altro client che supporta server MCP remoti via HTTP con OAuth funziona allo stesso modo: dagli l'indirizzo qui sopra e accedi quando te lo chiede.
+
+Nella dashboard, i comandi da terminale per Claude Code, Codex e Gemini CLI, e la voce `mcp.json` di Cursor, sono in **Configura a mano** nella stessa pagina.
 
 Non sai cosa chiedere una volta collegato? Vedi [Esempi di richieste](/it/integrations/ai-prompts). Qualcosa non funziona? Vedi [Risoluzione dei problemi](/it/integrations/ai-troubleshooting).
 
@@ -174,36 +176,13 @@ Il tuo assistente riceve l'accesso per un'ora alla volta e lo rinnova in backgro
 
 ## App collegate e revoca
 
-**App collegate** nella pagina [Connettori MCP](https://app.whappy.ai/it/integrations/ai-assistants) elenca ogni assistente e token di accesso personale che può lavorare nel tuo account: la sua etichetta, se può scrivere ai tuoi contatti, quando è stato collegato e usato l'ultima volta, e le sue **Azioni recenti**.
+**App collegate** nella pagina [Connettori MCP](https://app.whappy.ai/it/integrations/ai-assistants) elenca ogni assistente che può lavorare nel tuo account: la sua etichetta, se può scrivere ai tuoi contatti, quando è stato collegato e usato l'ultima volta, e le sue **Azioni recenti**.
 
 Clicca **Revoca** per chiuderne uno. Smette subito di funzionare nel tuo account; per usarlo di nuovo, collegalo di nuovo.
 
 Puoi anche rimuovere Whappy dal tuo assistente: la pagina di ogni assistente dice come. Alcuni assistenti chiedono a Whappy di revocare l'accesso quando lo fai; per esserne sicuro, controlla **App collegate**. Se pensi che un collegamento sia stato usato in modo improprio, revocalo e [contatta l'assistenza](/it/support/contact-support).
 
-## Token di accesso personali
-
-Alcune app non possono accedere a Whappy e accettano solo un token fisso, come l'API di xAI. Per queste, crea un **token di accesso personale** nella pagina [Connettori MCP](https://app.whappy.ai/it/integrations/ai-assistants):
-
-<Steps>
-  <Step title="Dagli un nome">
-    Sotto **Token di accesso personali**, scrivi a cosa serve, per esempio `API di Grok`.
-  </Step>
-  <Step title="Scegli quando scade">
-    30, 90 o 365 giorni. 90 è il valore predefinito.
-  </Step>
-  <Step title="Decidi sui messaggi">
-    Spunta **Lascia che agisca nelle mie chat** solo se l'app deve poter scrivere ai tuoi contatti, come descritto in [Agire nelle tue chat](#agire-nelle-tue-chat). Non è spuntata per impostazione predefinita.
-  </Step>
-  <Step title="Crealo e copialo">
-    Clicca **Crea token** e copialo subito: viene mostrato una sola volta. L'app lo invia come questo header:
-
-    ```
-    Authorization: Bearer <il tuo token>
-    ```
-  </Step>
-</Steps>
-
-Un token vale come una password: tienilo riservato. Può fare esattamente quello che fa un collegamento OAuth, compare in **App collegate** con l'etichetta **Token personale** e si revoca lì allo stesso modo. Se lo perdi, revocalo e creane uno nuovo.
+La dashboard non crea più token di accesso personali. Un token creato prima continua a funzionare, compare in **App collegate** e si revoca lì allo stesso modo.
 
 ## Se hai un account agenzia
 

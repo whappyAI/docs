@@ -1,30 +1,18 @@
 ---
 title: "Cursor"
-description: "Add Whappy to Cursor with one entry in mcp.json"
+description: "Add Whappy to Cursor in one click"
 icon: "arrow-pointer"
 ---
 
-Cursor connects to Whappy as a remote MCP server and signs in with OAuth: you sign in to Whappy in your browser the first time. Cursor's own guide is at [cursor.com/docs/context/mcp](https://cursor.com/docs/context/mcp).
+Cursor connects to Whappy as a remote MCP server and signs in with OAuth: you sign in to Whappy in your browser the first time you use it. Cursor's own guide is at [cursor.com/docs/context/mcp](https://cursor.com/docs/context/mcp).
 
 For what a connection can do, its limits and the data it sees, read [MCP connectors](/integrations/mcp).
 
 ## Add Whappy
 
 <Steps>
-  <Step title="Add the server to mcp.json">
-    Add this to `~/.cursor/mcp.json` to have Whappy in every project, or to `.cursor/mcp.json` in a project's folder to have it in that project only:
-
-    ```json
-    {
-      "mcpServers": {
-        "whappy": {
-          "url": "https://mcp.whappy.ai/mcp"
-        }
-      }
-    }
-    ```
-
-    If the file already has an `mcpServers` section, add the `whappy` entry inside it.
+  <Step title="Click Add to Cursor">
+    With Cursor installed, click <a href="cursor://anysphere.cursor-deeplink/mcp/install?name=whappy&config=eyJ1cmwiOiJodHRwczovL21jcC53aGFwcHkuYWkvbWNwIn0%3D">Add to Cursor</a>. Cursor opens and asks you to install the Whappy server: confirm. If Cursor does not open, use the `mcp.json` way below. The **Cursor** tab of the [MCP connectors](https://app.whappy.ai/integrations/ai-assistants) page in the dashboard has the same button.
   </Step>
   <Step title="Sign in">
     When Cursor asks you to sign in, a Whappy page opens in your browser. Sign in with the account you want Cursor to work in, then click **Allow**. The page shows Cursor as **Verified** when it signs in through Cursor's own web address, or **On your computer** when the Cursor app on your computer opens it.
@@ -34,8 +22,24 @@ For what a connection can do, its limits and the data it sees, read [MCP connect
   </Step>
 </Steps>
 
-The same `mcp.json` entry is shown, ready to copy, on the **Cursor** tab of the [MCP connectors](https://app.whappy.ai/integrations/ai-assistants) page in the dashboard.
+## Using mcp.json instead
+
+If the button does not open Cursor, add this to `~/.cursor/mcp.json` to have Whappy in every project, or to `.cursor/mcp.json` in a project's folder to have it in that project only:
+
+```json
+{
+  "mcpServers": {
+    "whappy": {
+      "url": "https://mcp.whappy.ai/mcp"
+    }
+  }
+}
+```
+
+If the file already has an `mcpServers` section, add the `whappy` entry inside it. Then sign in as above.
+
+The same entry is ready to copy under **Set it up by hand** on the [MCP connectors](https://app.whappy.ai/integrations/ai-assistants) page in the dashboard.
 
 ## Disconnect
 
-Remove the `whappy` entry from your `mcp.json`, then click **Revoke** next to the connection in **Connected apps** on the [MCP connectors](https://app.whappy.ai/integrations/ai-assistants) page. Removing the entry alone does not revoke the access on Whappy's side.
+Remove the `whappy` server from Cursor, or its entry from your `mcp.json`, then click **Revoke** next to the connection in **Connected apps** on the [MCP connectors](https://app.whappy.ai/integrations/ai-assistants) page. Removing it in Cursor alone does not revoke the access on Whappy's side.

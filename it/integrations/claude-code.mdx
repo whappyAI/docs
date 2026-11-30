@@ -1,14 +1,37 @@
 ---
 title: "Claude Code"
-description: "Aggiungi Whappy a Claude Code con un comando"
+description: "Usa in Claude Code il connettore Whappy di claude.ai, o aggiungi Whappy con un comando"
 icon: "terminal"
 ---
 
-Claude Code si collega a Whappy come server MCP remoto via HTTP. La prima volta accedi a Whappy nel browser.
+Claude Code usa i connettori che hai aggiunto su claude.ai. Aggiungi Whappy su claude.ai una volta e lo trovi anche in Claude Code, senza comandi nel terminale.
 
 Per cosa può fare un collegamento, i limiti e i dati che vede, leggi [Connettori MCP](/it/integrations/mcp).
 
 ## Aggiungi Whappy
+
+<Steps>
+  <Step title="Aggiungi Whappy su claude.ai">
+    Segui i passaggi della pagina [Claude](/it/integrations/claude). Se Whappy è già tra i tuoi connettori di claude.ai, salta questo passaggio.
+  </Step>
+  <Step title="Accedi a Claude Code con il tuo account Claude.ai">
+    Claude Code prende i connettori di claude.ai solo quando ha effettuato l'accesso con un account in abbonamento Claude.ai, non con una chiave API o con l'accesso di un provider cloud.
+  </Step>
+  <Step title="Verifica">
+    In Claude Code, scrivi `/mcp`. Whappy è nell'elenco, indicato come proveniente da claude.ai.
+  </Step>
+  <Step title="Chiedi">
+    Per esempio: "Elenca le mie campagne Whappy e dimmi quale ha più chiamate fissate questa settimana." Altre idee in [Esempi di richieste](/it/integrations/ai-prompts).
+  </Step>
+</Steps>
+
+<Note>
+  Prossimamente: un **plugin** Whappy per Claude Code, da installare dal nostro marketplace di plugin, che aggiunge il collegamento e comandi pronti come la revisione quotidiana della posta e un report settimanale.
+</Note>
+
+## Usare il terminale
+
+Se usi Claude Code con una chiave API o con l'accesso di un provider cloud, i connettori di claude.ai non sono disponibili. Aggiungi Whappy con un comando:
 
 <Steps>
   <Step title="Aggiungi il server">
@@ -27,28 +50,19 @@ Per cosa può fare un collegamento, i limiti e i dati che vede, leggi [Connettor
   <Step title="Accedi">
     Avvia Claude Code ed esegui `/mcp`, scegli **whappy** e segui i passaggi nel browser: accedi a Whappy e clicca **Consenti**. Puoi anche eseguire `claude mcp login whappy` dalla shell.
   </Step>
-  <Step title="Chiedi">
-    Per esempio: "Elenca le mie campagne Whappy e dimmi quale ha più chiamate fissate questa settimana." Altre idee in [Esempi di richieste](/it/integrations/ai-prompts).
-  </Step>
 </Steps>
 
 Esegui `claude mcp list` per verificare che Whappy sia collegato.
 
-<Tip>
-  Se hai già aggiunto Whappy come connettore su claude.ai, Claude Code può prenderlo dal tuo account Claude. Usa il comando qui sopra solo se vuoi configurarlo in Claude Code stesso.
-</Tip>
-
-<Note>
-  Prossimamente: un **plugin** Whappy per Claude Code, da installare dal nostro marketplace di plugin, che aggiunge il collegamento e comandi pronti come la revisione quotidiana della posta e un report settimanale.
-</Note>
-
 ## Scollegare
 
-Prima esci, così Claude Code chiede a Whappy di revocare l'accesso, poi rimuovi il server:
+Se Whappy arriva dai tuoi connettori di claude.ai, rimuovilo lì: vedi [Claude](/it/integrations/claude#scollegare).
+
+Se l'hai aggiunto con il comando, prima esci, così Claude Code chiede a Whappy di revocare l'accesso, poi rimuovi il server:
 
 ```bash
 claude mcp logout whappy
 claude mcp remove whappy
 ```
 
-`claude mcp remove` da solo cancella soltanto i token salvati sul tuo computer. Puoi anche clicca **Revoca** accanto ad esso in **App collegate** nella pagina [Connettori MCP](https://app.whappy.ai/it/integrations/ai-assistants).
+`claude mcp remove` da solo cancella soltanto i token salvati sul tuo computer. Puoi anche cliccare **Revoca** accanto ad esso in **App collegate** nella pagina [Connettori MCP](https://app.whappy.ai/it/integrations/ai-assistants).
